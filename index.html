@@ -1,0 +1,1185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C N Poster Maker</title>
+
+<style>
+:root {
+    --red: #e50925;
+    --black: #111111;
+    --white: #ffffff;
+    --background: #171717;
+    --panel: #222222;
+    --text: #ffffff;
+    --border: #393939;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* FOUNDER SCREEN */
+
+.founder-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: linear-gradient(135deg, #080808, #30000a, #080808);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.founder-card {
+    width: 100%;
+    max-width: 650px;
+    text-align: center;
+    padding: 45px 25px;
+    border: 2px solid var(--red);
+    border-radius: 22px;
+    background: #111111;
+    box-shadow: 0 0 35px #e5092544;
+}
+
+.founder-photo {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--red);
+    margin-bottom: 20px;
+}
+
+.founder-card h1 {
+    font-size: 35px;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.founder-card h2 {
+    color: var(--red);
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.founder-card p {
+    color: #cccccc;
+    line-height: 1.8;
+    margin-bottom: 10px;
+}
+
+.enter-button {
+    margin-top: 25px;
+    padding: 15px 35px;
+    border: none;
+    border-radius: 8px;
+    background: var(--red);
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.enter-button:hover {
+    background: #ff3049;
+    transform: scale(1.04);
+}
+
+/* APPLICATION */
+
+#application {
+    display: none;
+    min-height: 100vh;
+}
+
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* LEFT SIDEBAR */
+
+.sidebar {
+    width: 245px;
+    min-width: 245px;
+    background: #101010;
+    border-right: 1px solid var(--border);
+    padding: 22px 14px;
+}
+
+.brand {
+    font-size: 23px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.brand span {
+    color: var(--red);
+}
+
+.nav-button {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 9px;
+    text-align: left;
+    background: transparent;
+    border: 1px solid transparent;
+    color: white;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.nav-button:hover,
+.nav-button.active {
+    background: #3a1018;
+    border-color: var(--red);
+}
+
+.sidebar-bottom {
+    margin-top: 35px;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+}
+
+.theme-button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--red);
+    background: transparent;
+    color: white;
+    cursor: pointer;
+}
+
+/* MAIN WORKSPACE */
+
+.main-area {
+    flex: 1;
+    min-width: 0;
+    padding: 25px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.page-title {
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+/* POSTER PAPER */
+
+.paper-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 25px;
+    background: #252525;
+    border-radius: 12px;
+    min-height: 450px;
+}
+
+.poster-paper {
+    width: 420px;
+    max-width: 100%;
+    min-height: 590px;
+    background: white;
+    color: black;
+    position: relative;
+    overflow: hidden;
+    padding: 20px;
+    box-shadow: 0 5px 25px #00000066;
+}
+
+/* The paper starts completely blank. */
+
+.poster-paper:empty {
+    background: white;
+}
+
+/* EDITOR CONTROLS */
+
+.controls {
+    margin-top: 22px;
+    padding: 20px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.controls h3 {
+    margin-bottom: 15px;
+}
+
+.control-group {
+    margin-bottom: 15px;
+}
+
+.control-group label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 14px;
+}
+
+.control-group input,
+.control-group select,
+.control-group textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #555;
+    border-radius: 6px;
+    background: #111;
+    color: white;
+}
+
+.control-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.action-button {
+    padding: 12px 18px;
+    margin: 5px 5px 5px 0;
+    border: none;
+    border-radius: 7px;
+    background: var(--red);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.action-button.secondary {
+    background: #444;
+}
+
+/* LIGHT MODE */
+
+body.light-mode {
+    --background: #eeeeee;
+    --panel: #ffffff;
+    --text: #151515;
+    --border: #cccccc;
+}
+
+body.light-mode .sidebar {
+    background: #ffffff;
+}
+
+body.light-mode .nav-button {
+    color: #111111;
+}
+
+body.light-mode .nav-button:hover,
+body.light-mode .nav-button.active {
+    background: #ffe5e9;
+}
+
+body.light-mode .theme-button {
+    color: #111111;
+}
+
+body.light-mode .paper-container {
+    background: #dddddd;
+}
+
+/* OTHER PAGES */
+
+.simple-panel {
+    padding: 25px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    line-height: 1.8;
+}
+
+.saved-list {
+    margin-top: 15px;
+}
+
+.saved-item {
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 750px) {
+    .app-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .main-area {
+        padding: 15px;
+    }
+
+    .paper-container {
+        padding: 12px;
+    }
+
+    .poster-paper {
+        width: 100%;
+        min-height: 500px;
+    }
+
+    .control-row {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- FOUNDER WELCOME SCREEN -->
+
+<section class="founder-screen" id="founderScreen">
+    <div class="founder-card">
+
+        <img
+            src="founder photo.webp"
+            alt="Founder Chiranton Nandy"
+            class="founder-photo"
+            onerror="this.style.display='none'"
+        >
+
+        <h1>CHIRANTON NANDY</h1>
+
+        <h2>CEO &amp; FOUNDER</h2>
+
+        <p>
+            Creator of C N Poster Maker
+        </p>
+
+        <button
+            class="enter-button"
+            onclick="enterApplication()"
+        >
+            ENTER APPLICATION
+        </button>
+
+    </div>
+</section>
+
+<!-- MAIN APPLICATION -->
+
+<div id="application">
+
+    <div class="app-layout">
+
+        <!-- LEFT SIDEBAR ONLY -->
+
+        <aside class="sidebar">
+
+            <div class="brand">
+                C N <span>Poster Maker</span>
+            </div>
+
+            <button
+                class="nav-button active"
+                onclick="showPage('editor', this)"
+            >
+                + Add Poster
+            </button>
+
+            <button
+                class="nav-button"
+                onclick="showPage('myPosters', this)"
+            >
+                My Posters
+            </button>
+
+            <button
+                class="nav-button"
+                onclick="showPage('fulfill', this)"
+            >
+                Fulfill Needs
+            </button>
+
+            <button
+                class="nav-button"
+                onclick="showPage('premium', this)"
+            >
+                Premium
+            </button>
+
+            <button
+                class="nav-button"
+                onclick="showPage('about', this)"
+            >
+                About
+            </button>
+
+            <div class="sidebar-bottom">
+
+                <button
+                    class="theme-button"
+                    onclick="toggleTheme()"
+                >
+                    Toggle Light / Dark Mode
+                </button>
+
+            </div>
+
+        </aside>
+
+        <!-- MAIN CENTER WORKSPACE -->
+
+        <main class="main-area">
+
+            <!-- ADD POSTER -->
+
+            <section class="page active" id="editor">
+
+                <h1 class="page-title">Create Your Poster</h1>
+
+                <div class="paper-container">
+
+                    <!-- EMPTY WHITE PAPER -->
+
+                    <div
+                        class="poster-paper"
+                        id="posterPaper"
+                    ></div>
+
+                </div>
+
+                <div class="controls">
+
+                    <h3>Poster Controls</h3>
+
+                    <div class="control-group">
+                        <label>Upload Photo</label>
+                        <input
+                            type="file"
+                            id="photoInput"
+                            accept="image/*"
+                            onchange="addPhoto(event)"
+                        >
+                    </div>
+
+                    <div class="control-group">
+                        <label>Heading</label>
+                        <input
+                            type="text"
+                            id="headingInput"
+                            placeholder="Enter poster heading"
+                        >
+                    </div>
+
+                    <div class="control-group">
+                        <label>Subtitle</label>
+                        <input
+                            type="text"
+                            id="subtitleInput"
+                            placeholder="Enter subtitle"
+                        >
+                    </div>
+
+                    <div class="control-row">
+
+                        <div class="control-group">
+                            <label>Font Size</label>
+                            <input
+                                type="number"
+                                id="fontSize"
+                                value="30"
+                                min="8"
+                                max="150"
+                            >
+                        </div>
+
+                        <div class="control-group">
+                            <label>Text Colour</label>
+                            <input
+                                type="color"
+                                id="textColor"
+                                value="#000000"
+                            >
+                        </div>
+
+                    </div>
+
+                    <div class="control-row">
+
+                        <div class="control-group">
+                            <label>Font Family</label>
+                            <select id="fontFamily">
+                                <option value="Arial">Arial</option>
+                                <option value="Georgia">Georgia</option>
+                                <option value="Verdana">Verdana</option>
+                                <option value="Impact">Impact</option>
+                                <option value="serif">Serif</option>
+                                <option value="sans-serif">Sans Serif</option>
+                            </select>
+                        </div>
+
+                        <div class="control-group">
+                            <label>Alignment</label>
+                            <select id="textAlign">
+                                <option value="center">Center</option>
+                                <option value="left">Left</option>
+                                <option value="right">Right</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="control-group">
+                        <label>Paper Background</label>
+                        <input
+                            type="color"
+                            id="paperColor"
+                            value="#ffffff"
+                        >
+                    </div>
+
+                    <button
+                        class="action-button"
+                        onclick="addText()"
+                    >
+                        Add Text
+                    </button>
+
+                    <button
+                        class="action-button"
+                        onclick="newDesign()"
+                    >
+                        New Design
+                    </button>
+
+                    <button
+                        class="action-button"
+                        onclick="surpriseMe()"
+                    >
+                        Surprise Me
+                    </button>
+
+                    <button
+                        class="action-button"
+                        onclick="savePoster()"
+                    >
+                        Save Poster
+                    </button>
+
+                    <button
+                        class="action-button"
+                        onclick="downloadPoster()"
+                    >
+                        Download PNG
+                    </button>
+
+                    <button
+                        class="action-button secondary"
+                        onclick="window.print()"
+                    >
+                        Print Poster
+                    </button>
+
+                    <button
+                        class="action-button secondary"
+                        onclick="removePhoto()"
+                    >
+                        Remove Photo
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- MY POSTERS -->
+
+            <section class="page" id="myPosters">
+
+                <h1 class="page-title">My Posters</h1>
+
+                <div class="simple-panel">
+                    <p>Your saved posters will appear here.</p>
+                    <div
+                        class="saved-list"
+                        id="savedList"
+                    ></div>
+                </div>
+
+            </section>
+
+            <!-- FULFILL NEEDS -->
+
+            <section class="page" id="fulfill">
+
+                <h1 class="page-title">Fulfill Needs</h1>
+
+                <div class="simple-panel">
+
+                    <h2>Request a Poster</h2>
+
+                    <div class="control-group">
+                        <label>Your Name</label>
+                        <input
+                            type="text"
+                            id="requestName"
+                            placeholder="Your name"
+                        >
+                    </div>
+
+                    <div class="control-group">
+                        <label>Poster Requirements</label>
+                        <textarea
+                            id="requestDetails"
+                            rows="5"
+                            placeholder="Describe the poster you need"
+                        ></textarea>
+                    </div>
+
+                    <button
+                        class="action-button"
+                        onclick="submitRequest()"
+                    >
+                        Submit Request
+                    </button>
+
+                    <p>
+                        Requests are stored locally in this browser.
+                        Online delivery requires a connected backend.
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- PREMIUM -->
+
+            <section class="page" id="premium">
+
+                <h1 class="page-title">Premium</h1>
+
+                <div class="simple-panel">
+
+                    <h2>C N Poster Maker Premium</h2>
+
+                    <p>
+                        Explore premium poster-making possibilities.
+                    </p>
+
+                    <p>
+                        Premium subscription and payment services
+                        can be connected in a future backend release.
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- ABOUT -->
+
+            <section class="page" id="about">
+
+                <h1 class="page-title">About</h1>
+
+                <div class="simple-panel">
+
+                    <h2>C N Poster Maker</h2>
+
+                    <p>
+                        Created by Chiranton Nandy.
+                    </p>
+
+                    <p>
+                        CEO &amp; Founder
+                    </p>
+
+                    <p>
+                        Memari Crystal Model School
+                    </p>
+
+                    <p>
+                        Class 6
+                    </p>
+
+                    <p>
+                        Create, design and save your posters.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</div>
+
+<!-- PNG EXPORT LIBRARY -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<script>
+
+/* ENTER APPLICATION */
+
+function enterApplication() {
+
+    document.getElementById("founderScreen").style.display = "none";
+
+    document.getElementById("application").style.display = "block";
+
+}
+
+/* NAVIGATION */
+
+function showPage(pageId, button) {
+
+    document.querySelectorAll(".page").forEach(function(page) {
+        page.classList.remove("active");
+    });
+
+    document.querySelectorAll(".nav-button").forEach(function(btn) {
+        btn.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+
+    button.classList.add("active");
+
+    if (pageId === "myPosters") {
+        loadPosters();
+    }
+
+}
+
+/* LIGHT AND DARK MODE */
+
+function toggleTheme() {
+
+    document.body.classList.toggle("light-mode");
+
+}
+
+/* ADD TEXT */
+
+function addText() {
+
+    const heading = document.getElementById("headingInput").value;
+    const subtitle = document.getElementById("subtitleInput").value;
+
+    const size = document.getElementById("fontSize").value;
+    const color = document.getElementById("textColor").value;
+    const font = document.getElementById("fontFamily").value;
+    const alignment = document.getElementById("textAlign").value;
+
+    const paper = document.getElementById("posterPaper");
+
+    if (!heading && !subtitle) {
+        alert("Please enter a heading or subtitle.");
+        return;
+    }
+
+    if (heading) {
+
+        const headingElement = document.createElement("h1");
+
+        headingElement.textContent = heading;
+
+        headingElement.style.fontSize = size + "px";
+        headingElement.style.color = color;
+        headingElement.style.fontFamily = font;
+        headingElement.style.textAlign = alignment;
+        headingElement.style.marginBottom = "15px";
+
+        paper.appendChild(headingElement);
+
+    }
+
+    if (subtitle) {
+
+        const subtitleElement = document.createElement("p");
+
+        subtitleElement.textContent = subtitle;
+
+        subtitleElement.style.fontSize = Math.max(12, Number(size) / 2) + "px";
+        subtitleElement.style.color = color;
+        subtitleElement.style.fontFamily = font;
+        subtitleElement.style.textAlign = alignment;
+
+        paper.appendChild(subtitleElement);
+
+    }
+
+}
+
+/* UPLOAD PHOTO */
+
+function addPhoto(event) {
+
+    const file = event.target.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        alert("Please select an image file.");
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+
+        const image = document.createElement("img");
+
+        image.src = e.target.result;
+        image.alt = "Uploaded poster image";
+
+        image.style.width = "100%";
+        image.style.height = "auto";
+        image.style.display = "block";
+        image.style.margin = "15px auto";
+
+        image.id = "uploadedPosterPhoto";
+
+        document.getElementById("posterPaper").appendChild(image);
+
+    };
+
+    reader.readAsDataURL(file);
+
+}
+
+/* REMOVE PHOTO */
+
+function removePhoto() {
+
+    const photo = document.getElementById("uploadedPosterPhoto");
+
+    if (photo) {
+        photo.remove();
+    }
+
+    document.getElementById("photoInput").value = "";
+
+}
+
+/* PAPER COLOR */
+
+document.getElementById("paperColor").addEventListener("input", function() {
+
+    document.getElementById("posterPaper").style.backgroundColor = this.value;
+
+});
+
+/* NEW DESIGN */
+
+function newDesign() {
+
+    const confirmation = confirm("Start a new blank poster?");
+
+    if (!confirmation) return;
+
+    const paper = document.getElementById("posterPaper");
+
+    paper.innerHTML = "";
+
+    paper.style.backgroundColor = "#ffffff";
+
+    document.getElementById("headingInput").value = "";
+    document.getElementById("subtitleInput").value = "";
+    document.getElementById("photoInput").value = "";
+    document.getElementById("paperColor").value = "#ffffff";
+
+}
+
+/* SURPRISE ME */
+
+function surpriseMe() {
+
+    const colors = [
+        "#e50925",
+        "#003399",
+        "#008040",
+        "#7b2cbf",
+        "#ff6600",
+        "#111111"
+    ];
+
+    const fonts = [
+        "Arial",
+        "Georgia",
+        "Verdana",
+        "Impact"
+    ];
+
+    const randomColor = colors[
+        Math.floor(Math.random() * colors.length)
+    ];
+
+    const randomFont = fonts[
+        Math.floor(Math.random() * fonts.length)
+    ];
+
+    document.getElementById("textColor").value = randomColor;
+
+    document.getElementById("fontFamily").value = randomFont;
+
+    document.getElementById("fontSize").value =
+        Math.floor(Math.random() * 35) + 25;
+
+    document.getElementById("textAlign").value = "center";
+
+    alert("Surprise settings applied! Add your text to see the design.");
+
+}
+
+/* SAVE POSTER */
+
+function savePoster() {
+
+    const paper = document.getElementById("posterPaper");
+
+    if (!paper.innerHTML.trim()) {
+        alert("Your poster is blank. Add something before saving.");
+        return;
+    }
+
+    const posters = JSON.parse(
+        localStorage.getItem("cnPosters") || "[]"
+    );
+
+    const poster = {
+        id: Date.now(),
+        title: document.getElementById("headingInput").value || "Untitled Poster",
+        content: paper.innerHTML,
+        background: paper.style.backgroundColor || "#ffffff"
+    };
+
+    posters.push(poster);
+
+    try {
+        localStorage.setItem("cnPosters", JSON.stringify(posters));
+        alert("Poster saved successfully!");
+    } catch (error) {
+        alert("Storage is full. Try removing some saved posters.");
+    }
+
+}
+
+/* LOAD SAVED POSTERS */
+
+function loadPosters() {
+
+    const posters = JSON.parse(
+        localStorage.getItem("cnPosters") || "[]"
+    );
+
+    const list = document.getElementById("savedList");
+
+    list.innerHTML = "";
+
+    if (posters.length === 0) {
+        list.textContent = "No saved posters yet.";
+        return;
+    }
+
+    posters.forEach(function(poster) {
+
+        const item = document.createElement("div");
+
+        item.className = "saved-item";
+
+        const title = document.createElement("strong");
+        title.textContent = poster.title;
+
+        const loadButton = document.createElement("button");
+        loadButton.className = "action-button";
+        loadButton.textContent = "Open";
+
+        loadButton.onclick = function() {
+
+            document.getElementById("posterPaper").innerHTML =
+                poster.content;
+
+            document.getElementById("posterPaper").style.backgroundColor =
+                poster.background;
+
+            showPage(
+                "editor",
+                document.querySelectorAll(".nav-button")[0]
+            );
+
+        };
+
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "action-button secondary";
+        deleteButton.textContent = "Delete";
+
+        deleteButton.onclick = function() {
+
+            deletePoster(poster.id);
+
+        };
+
+        item.appendChild(title);
+        item.appendChild(document.createElement("br"));
+        item.appendChild(loadButton);
+        item.appendChild(deleteButton);
+
+        list.appendChild(item);
+
+    });
+
+}
+
+/* DELETE POSTER */
+
+function deletePoster(id) {
+
+    let posters = JSON.parse(
+        localStorage.getItem("cnPosters") || "[]"
+    );
+
+    posters = posters.filter(function(poster) {
+        return poster.id !== id;
+    });
+
+    localStorage.setItem("cnPosters", JSON.stringify(posters));
+
+    loadPosters();
+
+}
+
+/* DOWNLOAD PNG */
+
+async function downloadPoster() {
+
+    const paper = document.getElementById("posterPaper");
+
+    if (!paper.innerHTML.trim()) {
+        alert("Add content before downloading your poster.");
+        return;
+    }
+
+    if (typeof html2canvas === "undefined") {
+        alert("PNG export library could not load. Check your internet connection.");
+        return;
+    }
+
+    try {
+
+        const canvas = await html2canvas(paper, {
+            backgroundColor: null,
+            scale: 2
+        });
+
+        const link = document.createElement("a");
+
+        link.download = "CN-Poster.png";
+
+        link.href = canvas.toDataURL("image/png");
+
+        link.click();
+
+    } catch (error) {
+
+        alert("Unable to export poster. Please try again.");
+
+    }
+
+}
+
+/* FULFILL NEEDS */
+
+function submitRequest() {
+
+    const name = document.getElementById("requestName").value.trim();
+
+    const details = document.getElementById("requestDetails").value.trim();
+
+    if (!name || !details) {
+        alert("Please enter your name and poster requirements.");
+        return;
+    }
+
+    const requests = JSON.parse(
+        localStorage.getItem("cnRequests") || "[]"
+    );
+
+    requests.push({
+        name: name,
+        details: details,
+        date: new Date().toISOString()
+    });
+
+    localStorage.setItem("cnRequests", JSON.stringify(requests));
+
+    document.getElementById("requestName").value = "";
+    document.getElementById("requestDetails").value = "";
+
+    alert("Your request has been saved in this browser.");
+
+}
+
+</script>
+
+<style>
+@media print {
+
+    body {
+        background: white !important;
+    }
+
+    .sidebar,
+    .controls,
+    .page-title {
+        display: none !important;
+    }
+
+    .app-layout {
+        display: block;
+    }
+
+    .main-area {
+        padding: 0;
+    }
+
+    .paper-container {
+        background: white;
+        padding: 0;
+    }
+
+    .poster-paper {
+        box-shadow: none;
+        margin: 0 auto;
+    }
+
+}
+</style>
+
+</body>
+</html>
